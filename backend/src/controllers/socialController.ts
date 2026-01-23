@@ -148,7 +148,7 @@ export const getComments = async (req: AuthRequest, res: Response) => {
       [listId]
     );
 
-    const comments = result.rows.map((comment) => ({
+    const comments = result.rows.map((comment: any) => ({
       id: comment.id,
       content: comment.content,
       parentId: comment.parent_id,
@@ -244,7 +244,7 @@ export const getFollowers = async (req: AuthRequest, res: Response) => {
     );
 
     res.json({
-      followers: result.rows.map((row) => ({
+      followers: result.rows.map((row: any) => ({
         id: row.id,
         username: row.username,
         displayName: row.display_name,
@@ -272,7 +272,7 @@ export const getFollowing = async (req: AuthRequest, res: Response) => {
     );
 
     res.json({
-      following: result.rows.map((row) => ({
+      following: result.rows.map((row: any) => ({
         id: row.id,
         username: row.username,
         displayName: row.display_name,
