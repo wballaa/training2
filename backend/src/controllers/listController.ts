@@ -345,7 +345,7 @@ async function getListById(id: number) {
 
   return {
     ...formatList(list),
-    items: itemsResult.rows.map((item) => ({
+    items: itemsResult.rows.map((item: any) => ({
       id: item.id,
       title: item.title,
       description: item.description,

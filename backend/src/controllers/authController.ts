@@ -55,9 +55,10 @@ export const register = async (req: Request, res: Response) => {
     );
 
     const user = result.rows[0];
+    const jwtSecret: string = process.env.JWT_SECRET || 'your-secret-key';
     const token = jwt.sign(
       { id: user.id, username: user.username, email: user.email },
-      process.env.JWT_SECRET || 'your-secret-key',
+      jwtSecret,
       { expiresIn: process.env.JWT_EXPIRE || '7d' }
     );
 
@@ -102,9 +103,10 @@ export const login = async (req: Request, res: Response) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
+    const jwtSecret: string = process.env.JWT_SECRET || 'your-secret-key';
     const token = jwt.sign(
       { id: user.id, username: user.username, email: user.email },
-      process.env.JWT_SECRET || 'your-secret-key',
+      jwtSecret,
       { expiresIn: process.env.JWT_EXPIRE || '7d' }
     );
 
